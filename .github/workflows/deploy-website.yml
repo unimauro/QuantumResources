@@ -54,16 +54,17 @@ jobs:
           fi
 
       - name: 📦 Install dependencies
-        # Deterministic install from the committed lockfile. Previously the CI
-        # deleted package-lock.json and ran a fresh `npm install` on every
-        # deploy, which let transitive deps (e.g. mermaid) float to newer,
-        # build-breaking versions — the deploy had been failing since June for
-        # exactly this reason. `npm ci` installs the locked versions and the
-        # correct linux-x64 optional bindings (we no longer use the Rspack
-        # "faster" preset, so npm/cli#4828 no longer applies). If the lockfile
-        # ever drifts out of sync with package.json, fall back to a fresh
-        # install so the deploy still ships.
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+        # A fresh install (not `npm ci`) is required on the Linux runner: the
+        # committed lockfile is generated on macOS and omits the platform
+        # optional dep @rollup/rollup-linux-x64-gnu, so `npm ci` fails with
+        # npm/cli#4828. Regenerating here installs the correct linux-x64
+        # bindings. Transitive versions that would otherwise float are frozen
+        # via the "overrides" block in package.json (e.g. mermaid is pinned to
+        # 11.15.0 — a newer mermaid broke SSG with a useColorMode error and had
+        # been failing deploys since June).
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
 
       - name: 🛠️ Build
         run: npm run build
