@@ -39,6 +39,12 @@ const FEATURES = [
     to: '/docs/labs/overview',
   },
   {
+    icon: '🎮',
+    title: 'Practice & Playgrounds',
+    desc: 'Run circuits on real QPUs, drag-and-drop simulators, coding challenges, hackathons and learning games.',
+    to: '/docs/practice/overview',
+  },
+  {
     icon: '💼',
     title: 'Career Roadmaps',
     desc: 'Skills, courses, certifications and projects for four quantum career tracks.',
