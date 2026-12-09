@@ -51,18 +51,21 @@ class QuantumResourcesParser:
         resources = []
         
         # Buscar la sección de QML
-        qml_section_match = re.search(r'## Quantum machine learning resources:(.*?)(?=# BOOKS|\Z)', content, re.DOTALL)
+        qml_section_match = (
+            re.search(r'^## [^\n]*Quantum Machine Learning Resources[^\n]*\n(.*?)(?=^## |\Z)', content, re.DOTALL | re.MULTILINE | re.IGNORECASE)
+            or re.search(r'## Quantum machine learning resources:(.*?)(?=# BOOKS|\Z)', content, re.DOTALL)
+        )
         if not qml_section_match:
             print("⚠️  No se encontró la sección de recursos QML")
             return resources
         
         qml_section = qml_section_match.group(1)
         
-        # Extraer enlaces con títulos
-        link_pattern = r'\[([^\]]+)\]\((https?://[^\)]+)\)'
-        matches = re.findall(link_pattern, qml_section)
-        
-        for title, link in matches:
+        # Una entrada por línea de lista: "- [Título](url) - descripción".
+        # Solo el primer enlace de cada línea (evita duplicar links "[Code](...)").
+        matches = re.findall(r'^\s*[-*]\s*\[([^\]]+)\]\((https?://[^\)\s]+)\)(?:\s*[-—]\s*([^\n]*))?', qml_section, re.MULTILINE)
+
+        for title, link, readme_desc in matches:
             # Determinar categoría basándose en el contenido
             category = self._categorize_qml_resource(title, link)
             
@@ -70,7 +73,7 @@ class QuantumResourcesParser:
             resource_type = self._get_resource_type(title, link)
             
             # Generar descripción
-            description = self._generate_description(title, resource_type)
+            description = readme_desc.strip() if readme_desc and not readme_desc.lstrip().startswith('[') else self._generate_description(title, resource_type)
             
             resources.append({
                 "title": title.strip(),
@@ -148,7 +151,10 @@ class QuantumResourcesParser:
         books = []
         
         # Buscar la tabla de libros
-        books_section_match = re.search(r'# BOOKS(.*?)(?=- 💬|\Z)', content, re.DOTALL)
+        books_section_match = (
+            re.search(r'^## [^\n]*\bBooks\b[^\n]*\n(.*?)(?=^## |\Z)', content, re.DOTALL | re.MULTILINE)
+            or re.search(r'# BOOKS(.*?)(?=- 💬|\Z)', content, re.DOTALL)
+        )
         if not books_section_match:
             print("⚠️  No se encontró la sección de libros")
             return books
@@ -156,7 +162,13 @@ class QuantumResourcesParser:
         books_section = books_section_match.group(1)
         
         # Extraer filas de la tabla
-        table_rows = re.findall(r'\|(\d{4})\|\s*\[([^\]]+)\]\(([^\)]+)\)', books_section)
+        # Formato nuevo: | 2025 | Título | [Amazon](url) |
+        table_rows = [
+            (y, t, l) for y, t, l in re.findall(
+                r'^\|\s*(\d{4})\s*\|\s*([^|]+?)\s*\|\s*\[[^\]]*\]\(([^\)\s]+)\)', books_section, re.MULTILINE)
+        ]
+        # Formato legado: |2020| [Título](url)
+        table_rows += re.findall(r'\|(\d{4})\|\s*\[([^\]]+)\]\(([^\)]+)\)', books_section)
         
         for year, title, link in table_rows:
             books.append({
@@ -282,6 +294,55 @@ class QuantumResourcesParser:
         
         print("✅ HTML actualizado")
     
+    @staticmethod
+    def _norm(s: str) -> str:
+        import unicodedata
+        s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+        s = re.sub(r'\([^)]*\)', ' ', s)          # quita "(Autor)", "(1st Ed)"
+        s = re.split(r'\s[:.]\s?|:', s)[0]           # solo el título principal
+        return re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
+
+    def merge_with_existing(self, data: Dict[str, Any], json_path: str = "docs/data.json") -> Dict[str, Any]:
+        """Une lo parseado del README con docs/data.json (base curada de 500+ libros).
+
+        El README solo lista una selección; sobrescribir perdería el resto.
+        Se conservan las entradas existentes y se añaden las nuevas del README.
+        last_update solo cambia si cambia el contenido (evita commits vacíos).
+        """
+        if not os.path.exists(json_path):
+            return data
+        with open(json_path, 'r', encoding='utf-8') as f:
+            old = json.load(f)
+
+        books = list(old.get('books', []))
+        seen = {self._norm(b['title']) for b in books} | {b.get('link', '') for b in books}
+        added_books = 0
+        for b in data['books']:
+            if self._norm(b['title']) not in seen and b['link'] not in seen:
+                books.append(b)
+                seen.update({self._norm(b['title']), b['link']})
+                added_books += 1
+        books.sort(key=lambda x: x['year'], reverse=True)
+
+        qml = list(old.get('qml_resources', []))
+        seen = {r['link'].rstrip('/') for r in qml} | {self._norm(r['title']) for r in qml}
+        added_qml = 0
+        for r in data['qml_resources']:
+            if r['link'].rstrip('/') not in seen and self._norm(r['title']) not in seen:
+                qml.append(r)
+                seen.update({r['link'].rstrip('/'), self._norm(r['title'])})
+                added_qml += 1
+
+        print(f"🔀 Fusión: +{added_books} libros, +{added_qml} recursos QML nuevos")
+        changed = added_books or added_qml
+        return {
+            "books": books,
+            "qml_resources": qml,
+            "last_update": data['last_update'] if changed else old.get('last_update', data['last_update']),
+            "total_books": len(books),
+            "total_qml_resources": len(qml),
+        }
+
     def generate_json_data(self, data: Dict[str, Any], json_path: str = "docs/data.json"):
         """Genera archivo JSON con todos los datos"""
         print(f"💾 Generando {json_path}...")
@@ -318,6 +379,8 @@ def main():
             print("⚠️  No se encontraron datos para procesar")
             sys.exit(1)
         
+        data = parser_obj.merge_with_existing(data)
+
         # Actualizar archivos
         parser_obj.update_javascript_data(data)
         parser_obj.update_html_metadata(data)

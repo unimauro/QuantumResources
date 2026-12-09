@@ -3386,9 +3386,16 @@
       "category": "courses",
       "type": "Resource",
       "description": "Recurso educativo"
+    },
+    {
+      "title": "Parameterized quantum circuits as ML models",
+      "link": "https://iopscience.iop.org/article/10.1088/2058-9565/ab4eb5/meta",
+      "category": "papers",
+      "type": "Resource",
+      "description": "Recurso educativo"
     }
   ],
-  "last_update": "2026-05-31T00:03:45.369290",
+  "last_update": "2026-12-09T02:32:20.808884",
   "total_books": 500,
-  "total_qml_resources": 55
+  "total_qml_resources": 56
 }
