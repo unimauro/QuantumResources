@@ -50,6 +50,18 @@ const FEATURES = [
     desc: 'Skills, courses, certifications and projects for four quantum career tracks.',
     to: '/docs/career/overview',
   },
+  {
+    icon: '📰',
+    title: 'News & Milestones',
+    desc: 'A sourced timeline of 2024–2026 breakthroughs — with an honest take on verified vs. vendor-reported claims.',
+    to: '/docs/news/milestones-2025-2026',
+  },
+  {
+    icon: '📖',
+    title: 'Glossary & Ecosystem',
+    desc: 'Plain-language definitions of key terms and a map of the companies, labs and tools building the field.',
+    to: '/docs/reference/glossary',
+  },
 ];
 
 function computeStats() {

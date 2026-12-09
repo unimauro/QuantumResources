@@ -167,6 +167,7 @@ const config = {
           {to: '/docs/practice/overview', label: 'Practice', position: 'left'},
           {to: '/docs/frameworks/overview', label: 'Frameworks', position: 'left'},
           {to: '/docs/interactive/bloch-sphere', label: 'Interactive', position: 'left'},
+          {to: '/docs/news/milestones-2025-2026', label: 'News', position: 'left'},
           {to: '/docs/career/overview', label: 'Careers', position: 'left'},
           {to: '/blog', label: 'Updates', position: 'left'},
           {
@@ -194,9 +195,11 @@ const config = {
             title: 'Explore',
             items: [
               {label: 'Resources', to: '/docs/resources/overview'},
-              {label: 'Research Papers', to: '/docs/resources/papers'},
+              {label: 'News & Milestones', to: '/docs/news/milestones-2025-2026'},
+              {label: 'Glossary', to: '/docs/reference/glossary'},
+              {label: 'Events & Conferences', to: '/docs/community/events'},
+              {label: 'Companies & Ecosystem', to: '/docs/community/ecosystem'},
               {label: 'Careers', to: '/docs/career/overview'},
-              {label: 'Interactive Tools', to: '/docs/interactive/bloch-sphere'},
             ],
           },
           {
