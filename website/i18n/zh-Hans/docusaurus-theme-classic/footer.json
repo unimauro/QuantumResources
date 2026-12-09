@@ -1,0 +1,78 @@
+{
+  "link.title.Learn": {
+    "message": "学习",
+    "description": "The title of the footer links column with title=Learn in the footer"
+  },
+  "link.title.Explore": {
+    "message": "探索",
+    "description": "The title of the footer links column with title=Explore in the footer"
+  },
+  "link.title.Community": {
+    "message": "社区",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.item.label.Getting Started": {
+    "message": "快速开始",
+    "description": "The label of footer link with label=Getting Started linking to /docs/intro"
+  },
+  "link.item.label.Roadmaps": {
+    "message": "学习路线",
+    "description": "The label of footer link with label=Roadmaps linking to /docs/roadmaps/overview"
+  },
+  "link.item.label.Hands-on Labs": {
+    "message": "实践实验",
+    "description": "The label of footer link with label=Hands-on Labs linking to /docs/labs/overview"
+  },
+  "link.item.label.Practice & Playgrounds": {
+    "message": "练习与演练场",
+    "description": "The label of footer link with label=Practice & Playgrounds linking to /docs/practice/overview"
+  },
+  "link.item.label.Frameworks": {
+    "message": "框架",
+    "description": "The label of footer link with label=Frameworks linking to /docs/frameworks/overview"
+  },
+  "link.item.label.Resources": {
+    "message": "资源",
+    "description": "The label of footer link with label=Resources linking to /docs/resources/overview"
+  },
+  "link.item.label.News & Milestones": {
+    "message": "新闻与里程碑",
+    "description": "The label of footer link with label=News & Milestones linking to /docs/news/milestones-2025-2026"
+  },
+  "link.item.label.Glossary": {
+    "message": "术语表",
+    "description": "The label of footer link with label=Glossary linking to /docs/reference/glossary"
+  },
+  "link.item.label.Events & Conferences": {
+    "message": "活动与会议",
+    "description": "The label of footer link with label=Events & Conferences linking to /docs/community/events"
+  },
+  "link.item.label.Companies & Ecosystem": {
+    "message": "公司与生态",
+    "description": "The label of footer link with label=Companies & Ecosystem linking to /docs/community/ecosystem"
+  },
+  "link.item.label.Careers": {
+    "message": "职业",
+    "description": "The label of footer link with label=Careers linking to /docs/career/overview"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/unimauro/QuantumResources"
+  },
+  "link.item.label.Contribute": {
+    "message": "参与贡献",
+    "description": "The label of footer link with label=Contribute linking to https://github.com/unimauro/QuantumResources/blob/master/CONTRIBUTING.md"
+  },
+  "link.item.label.Updates": {
+    "message": "更新",
+    "description": "The label of footer link with label=Updates linking to /blog"
+  },
+  "link.item.label.Report an issue": {
+    "message": "报告问题",
+    "description": "The label of footer link with label=Report an issue linking to https://github.com/unimauro/QuantumResources/issues"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Quantum Resources — 开放教育内容（MIT 许可）。使用 Docusaurus 构建。",
+    "description": "The footer copyright"
+  }
+}

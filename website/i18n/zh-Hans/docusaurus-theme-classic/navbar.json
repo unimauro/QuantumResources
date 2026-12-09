@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Quantum Resources",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Quantum Resources Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Learn": {
+    "message": "学习",
+    "description": "Navbar item with label Learn"
+  },
+  "item.label.Roadmaps": {
+    "message": "学习路线",
+    "description": "Navbar item with label Roadmaps"
+  },
+  "item.label.Labs": {
+    "message": "实验",
+    "description": "Navbar item with label Labs"
+  },
+  "item.label.Practice": {
+    "message": "练习",
+    "description": "Navbar item with label Practice"
+  },
+  "item.label.Frameworks": {
+    "message": "框架",
+    "description": "Navbar item with label Frameworks"
+  },
+  "item.label.Interactive": {
+    "message": "交互",
+    "description": "Navbar item with label Interactive"
+  },
+  "item.label.News": {
+    "message": "新闻",
+    "description": "Navbar item with label News"
+  },
+  "item.label.Careers": {
+    "message": "职业",
+    "description": "Navbar item with label Careers"
+  },
+  "item.label.Updates": {
+    "message": "更新",
+    "description": "Navbar item with label Updates"
+  }
+}

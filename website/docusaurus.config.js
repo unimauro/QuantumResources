@@ -28,9 +28,18 @@ const config = {
   // failing the production build so a single typo never blocks a deploy.
   onBrokenLinks: 'warn',
 
+  // Internationalization. `docusaurus build` builds every locale; any doc not
+  // yet translated falls back to the English source, so partial translations
+  // ship safely. Translations live under website/i18n/<locale>/.
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'es', 'zh-Hans', 'hi'],
+    localeConfigs: {
+      en: {label: 'English', htmlLang: 'en'},
+      es: {label: 'Español', htmlLang: 'es'},
+      'zh-Hans': {label: '简体中文', htmlLang: 'zh-Hans'},
+      hi: {label: 'हिन्दी', htmlLang: 'hi'},
+    },
   },
 
   markdown: {
@@ -53,6 +62,12 @@ const config = {
         docsRouteBasePath: 'docs',
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
+        // The per-language `language` option is intentionally omitted: the
+        // plugin's multi-language stemmer loader emits a dynamic require() that
+        // webpack/Terser cannot statically analyse, which breaks the client
+        // bundle. All locales' content is still fully indexed and searchable
+        // under the default tokenizer; language-specific stemming can be
+        // revisited once the plugin supports it cleanly.
       }),
     ],
   ],
@@ -170,6 +185,7 @@ const config = {
           {to: '/docs/news/milestones-2025-2026', label: 'News', position: 'left'},
           {to: '/docs/career/overview', label: 'Careers', position: 'left'},
           {to: '/blog', label: 'Updates', position: 'left'},
+          {type: 'localeDropdown', position: 'right'},
           {
             href: 'https://github.com/unimauro/QuantumResources',
             position: 'right',

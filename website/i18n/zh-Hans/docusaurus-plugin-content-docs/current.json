@@ -1,0 +1,66 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Learning Roadmaps": {
+    "message": "Learning Roadmaps",
+    "description": "The label for category 'Learning Roadmaps' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Hands-on Labs": {
+    "message": "Hands-on Labs",
+    "description": "The label for category 'Hands-on Labs' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Practice & Playgrounds": {
+    "message": "Practice & Playgrounds",
+    "description": "The label for category 'Practice & Playgrounds' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Frameworks": {
+    "message": "Frameworks",
+    "description": "The label for category 'Frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Resources": {
+    "message": "Resources",
+    "description": "The label for category 'Resources' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Reference": {
+    "message": "Reference",
+    "description": "The label for category 'Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Reference.link.generated-index.title": {
+    "message": "Reference",
+    "description": "The generated-index page title for category 'Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Reference.link.generated-index.description": {
+    "message": "Quick-reference material: a searchable glossary of quantum computing terms and more.",
+    "description": "The generated-index page description for category 'Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Community & Ecosystem": {
+    "message": "Community & Ecosystem",
+    "description": "The label for category 'Community & Ecosystem' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Community & Ecosystem.link.generated-index.title": {
+    "message": "Community & Ecosystem",
+    "description": "The generated-index page title for category 'Community & Ecosystem' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Community & Ecosystem.link.generated-index.description": {
+    "message": "Where the quantum world meets: conferences, hackathons and summer schools, plus a map of the companies and labs building the field.",
+    "description": "The generated-index page description for category 'Community & Ecosystem' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Career Paths": {
+    "message": "Career Paths",
+    "description": "The label for category 'Career Paths' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Interactive Tools": {
+    "message": "Interactive Tools",
+    "description": "The label for category 'Interactive Tools' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Interactive Tools.link.generated-index.title": {
+    "message": "Interactive Quantum Tools",
+    "description": "The generated-index page title for category 'Interactive Tools' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Interactive Tools.link.generated-index.description": {
+    "message": "Explore quantum computing concepts through interactive, in-browser visualizations.",
+    "description": "The generated-index page description for category 'Interactive Tools' in sidebar 'mainSidebar'"
+  }
+}

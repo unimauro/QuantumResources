@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Quantum Resources",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Quantum Resources Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Learn": {
+    "message": "सीखें",
+    "description": "Navbar item with label Learn"
+  },
+  "item.label.Roadmaps": {
+    "message": "रोडमैप",
+    "description": "Navbar item with label Roadmaps"
+  },
+  "item.label.Labs": {
+    "message": "लैब",
+    "description": "Navbar item with label Labs"
+  },
+  "item.label.Practice": {
+    "message": "अभ्यास",
+    "description": "Navbar item with label Practice"
+  },
+  "item.label.Frameworks": {
+    "message": "फ्रेमवर्क",
+    "description": "Navbar item with label Frameworks"
+  },
+  "item.label.Interactive": {
+    "message": "इंटरैक्टिव",
+    "description": "Navbar item with label Interactive"
+  },
+  "item.label.News": {
+    "message": "समाचार",
+    "description": "Navbar item with label News"
+  },
+  "item.label.Careers": {
+    "message": "करियर",
+    "description": "Navbar item with label Careers"
+  },
+  "item.label.Updates": {
+    "message": "अपडेट",
+    "description": "Navbar item with label Updates"
+  }
+}

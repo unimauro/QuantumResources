@@ -1,0 +1,78 @@
+{
+  "link.title.Learn": {
+    "message": "Aprender",
+    "description": "The title of the footer links column with title=Learn in the footer"
+  },
+  "link.title.Explore": {
+    "message": "Explorar",
+    "description": "The title of the footer links column with title=Explore in the footer"
+  },
+  "link.title.Community": {
+    "message": "Comunidad",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.item.label.Getting Started": {
+    "message": "Primeros pasos",
+    "description": "The label of footer link with label=Getting Started linking to /docs/intro"
+  },
+  "link.item.label.Roadmaps": {
+    "message": "Hojas de ruta",
+    "description": "The label of footer link with label=Roadmaps linking to /docs/roadmaps/overview"
+  },
+  "link.item.label.Hands-on Labs": {
+    "message": "Laboratorios prácticos",
+    "description": "The label of footer link with label=Hands-on Labs linking to /docs/labs/overview"
+  },
+  "link.item.label.Practice & Playgrounds": {
+    "message": "Práctica y laboratorios",
+    "description": "The label of footer link with label=Practice & Playgrounds linking to /docs/practice/overview"
+  },
+  "link.item.label.Frameworks": {
+    "message": "Frameworks",
+    "description": "The label of footer link with label=Frameworks linking to /docs/frameworks/overview"
+  },
+  "link.item.label.Resources": {
+    "message": "Recursos",
+    "description": "The label of footer link with label=Resources linking to /docs/resources/overview"
+  },
+  "link.item.label.News & Milestones": {
+    "message": "Noticias e hitos",
+    "description": "The label of footer link with label=News & Milestones linking to /docs/news/milestones-2025-2026"
+  },
+  "link.item.label.Glossary": {
+    "message": "Glosario",
+    "description": "The label of footer link with label=Glossary linking to /docs/reference/glossary"
+  },
+  "link.item.label.Events & Conferences": {
+    "message": "Eventos y conferencias",
+    "description": "The label of footer link with label=Events & Conferences linking to /docs/community/events"
+  },
+  "link.item.label.Companies & Ecosystem": {
+    "message": "Empresas y ecosistema",
+    "description": "The label of footer link with label=Companies & Ecosystem linking to /docs/community/ecosystem"
+  },
+  "link.item.label.Careers": {
+    "message": "Carreras",
+    "description": "The label of footer link with label=Careers linking to /docs/career/overview"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/unimauro/QuantumResources"
+  },
+  "link.item.label.Contribute": {
+    "message": "Contribuir",
+    "description": "The label of footer link with label=Contribute linking to https://github.com/unimauro/QuantumResources/blob/master/CONTRIBUTING.md"
+  },
+  "link.item.label.Updates": {
+    "message": "Novedades",
+    "description": "The label of footer link with label=Updates linking to /blog"
+  },
+  "link.item.label.Report an issue": {
+    "message": "Reportar un problema",
+    "description": "The label of footer link with label=Report an issue linking to https://github.com/unimauro/QuantumResources/issues"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Quantum Resources — Contenido educativo abierto (MIT). Creado con Docusaurus.",
+    "description": "The footer copyright"
+  }
+}

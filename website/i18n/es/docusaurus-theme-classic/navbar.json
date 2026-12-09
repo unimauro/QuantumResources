@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Quantum Resources",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Quantum Resources Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Learn": {
+    "message": "Aprender",
+    "description": "Navbar item with label Learn"
+  },
+  "item.label.Roadmaps": {
+    "message": "Hojas de ruta",
+    "description": "Navbar item with label Roadmaps"
+  },
+  "item.label.Labs": {
+    "message": "Laboratorios",
+    "description": "Navbar item with label Labs"
+  },
+  "item.label.Practice": {
+    "message": "Práctica",
+    "description": "Navbar item with label Practice"
+  },
+  "item.label.Frameworks": {
+    "message": "Frameworks",
+    "description": "Navbar item with label Frameworks"
+  },
+  "item.label.Interactive": {
+    "message": "Interactivo",
+    "description": "Navbar item with label Interactive"
+  },
+  "item.label.News": {
+    "message": "Noticias",
+    "description": "Navbar item with label News"
+  },
+  "item.label.Careers": {
+    "message": "Carreras",
+    "description": "Navbar item with label Careers"
+  },
+  "item.label.Updates": {
+    "message": "Novedades",
+    "description": "Navbar item with label Updates"
+  }
+}
